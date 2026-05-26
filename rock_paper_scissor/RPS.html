@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>🪨 📄 ✂️</title>
+        <style>
+            button {
+            padding: 100px 100px; 
+            font-size: 30px;
+            }
+        </style>
+        
+    </head>
+
+    <body>
+        <h1>Rock Paper Scissor! </h1>
+
+        <p>
+            Your score: <span id="scoreDisplay"> </span>
+        </p>
+       
+        <p>
+            The computer has played: <span id="playedDisplay"> </span>
+        </p>
+        
+        <p>
+            <img id = "image" width="300" height="300"> 
+        </p>
+
+
+        <p>
+            <button onclick="gameUpdate(0)">Rock 🪨</button> <button onclick="gameUpdate(1)">Paper 📄 </button> <button onclick="gameUpdate(2)">Scissor ✂️</button>
+        </p>
+
+       <script>
+        let playedText = "(hasn't played yet)";
+        document.getElementById("playedDisplay").innerHTML = playedText;
+        let playedB4 = false;
+
+        
+
+        let score = 0;
+        document.getElementById("scoreDisplay").innerHTML = score;
+        function updateScore(i){
+            if (!playedB4){
+                playedB4 = true;
+                playedText = "";
+                document.getElementById("playedDisplay").innerHTML = playedText;
+            }
+            score += i;
+            document.getElementById("scoreDisplay").innerHTML = score;
+        }
+
+        
+        let imageSource = "blank_proj2.jpg";
+        document.getElementById("image").src = imageSource;
+
+        function gameUpdate(yourChoice){
+            computerChoice = Math.floor(Math.random()*3);
+            if (computerChoice === 0) {
+                imageSource = "rock_proj2.jpg";
+            } else if (computerChoice === 1){
+                imageSource = "paper_proj2.jpg";
+            } else {
+                imageSource = "scissor_proj2.jpg";   
+            }
+             document.getElementById("image").src = imageSource;
+
+            if (yourChoice === computerChoice){
+                updateScore(0);
+            } else if (((yourChoice === 0 && computerChoice === 1) || (yourChoice === 1 && computerChoice === 2)) || (yourChoice === 2 && computerChoice === 0)){
+                updateScore(-1);
+            } else{
+                updateScore(1)
+            }
+            
+
+        }
+
+
+
+
+
+            
+        </script>
+
+    </body>
+
+</html>
